@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --canvas: #f5f7fa;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --sidebar: #101c2d;
+  --sidebar-hover: #1a2a40;
+  --sidebar-text: #c4cfdd;
+  --sidebar-muted: #8291a6;
+  --text: #172235;
+  --muted: #68778b;
+  --border: #e4e9f0;
+  --accent: #496fe0;
+  --accent-soft: #edf2ff;
+  --focus: #6a8eff;
+  --shadow: 0 18px 48px rgb(23 34 53 / 9%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0c1421;
+  --surface: #121e2d;
+  --surface-subtle: #172436;
+  --sidebar: #09111d;
+  --sidebar-hover: #172438;
+  --sidebar-text: #c5d0df;
+  --sidebar-muted: #8190a4;
+  --text: #e7edf5;
+  --muted: #9aa8ba;
+  --border: #26364b;
+  --accent: #8ca8ff;
+  --accent-soft: #1c2b49;
+  --focus: #a4b9ff;
+  --shadow: 0 18px 48px rgb(0 0 0 / 25%);
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button { color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+::selection { background: var(--accent-soft); }
