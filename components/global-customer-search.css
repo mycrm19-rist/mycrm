@@ -1,0 +1,21 @@
+.customer-search { position: relative; margin: 0 2px 12px; }
+.customer-search-input { height: 37px; display: flex; align-items: center; gap: 8px; padding: 0 9px; border: 1px solid rgb(119 139 171 / 17%); border-radius: 7px; color: var(--sidebar-muted); background: rgb(73 111 224 / 4%); }
+.customer-search-input:focus-within { border-color: var(--focus); }
+.customer-search-input input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--text); background: transparent; font-size: 11px; }
+.customer-search-input input::placeholder { color: var(--sidebar-muted); }
+.customer-search-input > button { border: 0; color: var(--sidebar-text); background: transparent; font-size: 17px; cursor: pointer; }
+.customer-search-results { position: absolute; top: calc(100% + 5px); left: 0; z-index: 50; width: min(390px, calc(100vw - 30px)); max-height: 340px; overflow-y: auto; padding: 5px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--surface); box-shadow: var(--shadow); }
+.customer-search-results > p { margin: 0; padding: 11px; color: var(--muted); font-size: 11px; }
+.customer-search-result { display: grid; gap: 5px; padding: 10px; border-radius: 5px; }
+.customer-search-result:hover { background: var(--surface-subtle); }
+.customer-search-open { width: 100%; padding: 0; border: 0; color: var(--text); text-align: left; background: transparent; cursor: pointer; }
+.customer-search-open strong { font-size: 11px; }
+.customer-search-result small { color: var(--muted); font-size: 10px; }
+.customer-search-results .contact-actions { gap: 7px 12px; font-size: 10px; }
+.customer-search-compact { margin-bottom: 12px; }
+.customer-search-trigger { width: 100%; height: 36px; display: grid; place-items: center; border: 1px solid rgb(119 139 171 / 17%); border-radius: 7px; color: var(--sidebar-muted); background: rgb(73 111 224 / 4%); cursor: pointer; }
+:root[data-theme="dark"] .customer-search-input,
+:root[data-theme="dark"] .customer-search-trigger { border-color: rgb(255 255 255 / 12%); background: rgb(255 255 255 / 5%); }
+.sidebar-collapsed .customer-search:not(.compact-open) { margin-inline: 2px; }
+.customer-search-compact.compact-open { position: absolute; top: 133px; left: 8px; z-index: 55; width: 250px; margin: 0; }
+.customer-search-compact.compact-open .customer-search-results { width: 300px; }

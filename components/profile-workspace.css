@@ -1,0 +1,12 @@
+.profile-workspace, .profile-form { display: grid; gap: 14px; }
+.profile-identity-panel { display: grid; gap: 16px; }
+.profile-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; }
+.profile-identity > .avatar-photo-editor { flex: 1 1 320px; }
+.profile-identity > div:last-child { min-width: 150px; }
+.profile-identity h2 { margin: 0; color: var(--text); font-size: 15px; }
+.profile-identity p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+.profile-password-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 12px; }
+.profile-password-form .secondary-action { justify-self: start; }
+@media (max-width: 620px) {
+  .profile-password-form { grid-template-columns: 1fr; }
+}

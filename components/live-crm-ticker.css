@@ -1,0 +1,21 @@
+.live-crm-ticker { height: 38px; display: flex; align-items: center; gap: 12px; padding: 0 34px; overflow: hidden; border-bottom: 1px solid var(--border); color: var(--text); background: var(--surface-subtle); }
+.ticker-live-indicator { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; color: #24835c; font-size: 9px; letter-spacing: .08em; }
+.ticker-live-indicator strong { font-size: 9px; }
+.ticker-window { min-width: 0; flex: 1; overflow: hidden; }
+.ticker-window:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ticker-track { width: max-content; display: flex; align-items: center; animation: crm-ticker-scroll var(--ticker-duration, 48s) linear infinite; }
+.live-crm-ticker:hover .ticker-track, .live-crm-ticker:focus-within .ticker-track { animation-play-state: paused; }
+.ticker-message { flex: 0 0 auto; padding-right: 64px; color: var(--text); font-size: 11px; font-weight: 550; white-space: nowrap; }
+.ticker-message::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 9px 2px 0; border-radius: 50%; background: var(--accent); }
+.live-crm-ticker.motion-reduced .ticker-track { animation: none; width: 100%; }
+.live-crm-ticker.motion-reduced .ticker-message:nth-child(n + 2) { display: none; }
+:root[data-theme="dark"] .ticker-live-indicator { color: #72d6a5; }
+@keyframes crm-ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 800px) {
+  .live-crm-ticker { height: 36px; gap: 8px; padding-inline: 14px; }
+  .ticker-message { padding-right: 36px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none !important; }
+  .ticker-message:nth-child(n + 2) { display: none; }
+}

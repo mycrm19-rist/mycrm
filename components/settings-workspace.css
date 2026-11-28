@@ -1,0 +1,17 @@
+.notification-settings .settings-panel-heading h2 { display: flex; align-items: center; gap: 8px; }
+.notification-settings .settings-panel-heading h2 svg { color: var(--accent); }
+.notification-settings-empty { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--muted); font-size: 11px; }
+.notification-settings-controls { max-width: 760px; display: grid; }
+.notification-setting-row, .notification-speed-control { min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 11px 2px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.notification-setting-row > span, .notification-speed-control > span:first-child { display: grid; gap: 4px; }
+.notification-setting-row strong, .notification-speed-control strong { color: var(--text); font-size: 11px; }
+.notification-setting-row small, .notification-speed-control small { color: var(--muted); font-size: 10px; line-height: 1.4; }
+.notification-setting-row input { width: 17px; height: 17px; flex: 0 0 auto; accent-color: var(--accent); }
+.notification-speed-input { min-width: 145px; display: flex; align-items: center; gap: 9px; }
+.notification-speed-input input { width: 112px; accent-color: var(--accent); }
+.notification-speed-input output { min-width: 30px; color: var(--text); font-size: 10px; }
+.notification-settings-save { justify-self: start; margin-top: 16px; }
+@media (max-width: 520px) {
+  .notification-setting-row, .notification-speed-control { align-items: flex-start; }
+  .notification-speed-control { flex-direction: column; }
+}

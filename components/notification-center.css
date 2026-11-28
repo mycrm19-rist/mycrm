@@ -1,0 +1,37 @@
+.notification-center { position: relative; display: flex; align-items: center; }
+.notification-bell { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 8px; color: var(--text); background: transparent; cursor: pointer; }
+.notification-bell:hover, .notification-bell[aria-expanded="true"] { border-color: var(--border); background: var(--surface-subtle); }
+.notification-bell:disabled { opacity: .48; cursor: not-allowed; }
+.notification-badge { position: absolute; top: -3px; right: -5px; min-width: 17px; height: 17px; display: grid; place-items: center; padding: 0 4px; border: 2px solid var(--surface); border-radius: 10px; color: white; background: #d84a4a; font-size: 9px; font-weight: 750; line-height: 1; }
+.notification-popover { position: absolute; top: calc(100% + 10px); right: -48px; z-index: 80; width: min(390px, calc(100vw - 24px)); max-height: min(590px, calc(100dvh - 92px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 12px; color: var(--text); background: var(--surface); box-shadow: var(--shadow); }
+.notification-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 15px 16px 11px; border-bottom: 1px solid var(--border); }
+.notification-heading h2 { margin: 0; font-size: 14px; }
+.notification-heading p { margin: 4px 0 0; color: var(--muted); font-size: 10px; }
+.notification-mark-all { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border: 0; border-radius: 5px; color: var(--accent); background: transparent; font-size: 10px; white-space: nowrap; cursor: pointer; }
+.notification-mark-all:hover:not(:disabled) { background: var(--accent-soft); }
+.notification-mark-all:disabled { color: var(--muted); cursor: default; }
+.notification-filters { display: flex; gap: 4px; padding: 9px 10px; overflow-x: auto; border-bottom: 1px solid var(--border); }
+.notification-filters button { flex: 0 0 auto; padding: 6px 8px; border: 1px solid transparent; border-radius: 6px; color: var(--muted); background: transparent; font-size: 10px; cursor: pointer; }
+.notification-filters button:hover { color: var(--text); background: var(--surface-subtle); }
+.notification-filters button.selected { border-color: var(--accent-border, var(--border)); color: var(--accent); background: var(--accent-soft); }
+.notification-list { min-height: 0; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+.notification-item { width: 100%; display: flex; align-items: flex-start; gap: 10px; padding: 12px 15px; border: 0; border-bottom: 1px solid var(--border); color: var(--text); text-align: left; background: transparent; cursor: pointer; }
+.notification-item:hover { background: var(--surface-subtle); }
+.notification-item:disabled { opacity: .65; cursor: progress; }
+.notification-item-dot { width: 7px; height: 7px; flex: 0 0 7px; margin-top: 5px; border-radius: 50%; background: transparent; }
+.notification-item.unread .notification-item-dot { background: var(--accent); }
+.notification-item-copy { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.notification-item-copy strong { font-size: 11px; line-height: 1.35; }
+.notification-item-copy > span { color: var(--muted); font-size: 10px; line-height: 1.45; }
+.notification-item-copy small { color: var(--muted); font-size: 9px; }
+.notification-empty { min-height: 125px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 18px; color: var(--muted); text-align: center; font-size: 11px; line-height: 1.55; }
+.notification-error { display: flex; align-items: flex-start; gap: 6px; margin: 8px 12px 0; color: #b94141; font-size: 10px; line-height: 1.45; }
+.notification-error svg { flex: 0 0 auto; margin-top: 1px; }
+.notification-footer { padding: 9px 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 9px; }
+@media (max-width: 800px) {
+  .notification-popover { position: fixed; top: 62px; right: 8px; max-height: calc(100dvh - 74px); }
+}
+@media (max-width: 400px) {
+  .notification-popover { right: 6px; width: calc(100vw - 12px); }
+  .notification-mark-all { font-size: 9px; }
+}

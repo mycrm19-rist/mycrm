@@ -1,0 +1,12 @@
+.asset-cleanup-panel { margin-bottom: 16px; }
+.asset-cleanup-panel .records-card-header { min-height: 57px; }
+.asset-cleanup-panel .module-alert { margin: 10px 14px; }
+.asset-cleanup-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 14px; border-top: 1px solid var(--border); }
+.asset-cleanup-row > span { min-width: 0; display: grid; gap: 4px; }
+.asset-cleanup-row strong { overflow-wrap: anywhere; color: var(--text); font-size: 11px; }
+.asset-cleanup-row small { color: var(--muted); font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+.asset-cleanup-row button { flex: 0 0 auto; }
+@media (max-width: 520px) {
+  .asset-cleanup-row { align-items: flex-start; }
+  .asset-cleanup-row button { min-height: 34px; }
+}
