@@ -5,7 +5,7 @@ import { ArrowLeft, BriefcaseBusiness, CalendarDays, Clock3, Download, Eye, File
 import Image from "next/image";
 import type { LocalRecord } from "@/lib/crm/types";
 import { createCrmRecord, getCustomerProfileData, listCrmBusinessChoices, updateCrmRecord } from "@/lib/supabase/crm-repository";
-import { isCustomerStatus, leadStageFromStatus } from "@/lib/crm/contact-links";
+import { describePersonStatus, isCustomerStatus, leadStageFromStatus } from "@/lib/crm/contact-links";
 import { formatAppDate } from "@/lib/crm/date-format";
 import AvatarPhotoEditor from "@/components/avatar-photo-editor";
 import {
@@ -397,7 +397,7 @@ export default function CustomerProfile({ record, workspaceId, onBack }: {
         <div className="customer-profile-title">
           <span className="profile-eyebrow">CUSTOMER 360</span>
           <h2 id="customer-profile-title">{person.name}</h2>
-          <p>{company || record.module.replaceAll("_", " ")}{isCustomer(person) ? ` · ${person.fields.customerStatus || leadStageFromStatus(person.fields.status)}` : ""}</p>
+          <p>{company || record.module.replaceAll("_", " ")} · {describePersonStatus(person.fields.status, person.fields.customerStatus)}</p>
         </div>
         <ContactActions phone={phone} whatsapp={whatsapp} email={email} />
       </header>
@@ -430,7 +430,7 @@ export default function CustomerProfile({ record, workspaceId, onBack }: {
             <div><dt>Pipeline stage</dt><dd>{leadRecord ? leadStageFromStatus(leadRecord.fields.status) : "Not available"}</dd></div>
             <div><dt>Lead source</dt><dd>{source || "Not available"}</dd></div>
             <div><dt>Customer classification</dt><dd>{firstValueFrom(identityRecords, "classification") || "Not available"}</dd></div>
-            <div><dt>Customer status</dt><dd>{firstValueFrom(identityRecords, "customerStatus") || "Prospect"}</dd></div>
+            <div><dt>Lead / Customer status</dt><dd>{describePersonStatus(person.fields.status, person.fields.customerStatus)}</dd></div>
             <div><dt>Temperature / priority</dt><dd>{[firstValueFrom(identityRecords, "temperature"), firstValueFrom(identityRecords, "priority")].filter(Boolean).join(" / ") || "Not available"}</dd></div>
             <div><dt>Sales owner / PIC</dt><dd>{owner || "Not available"}</dd></div>
             <div><dt>First entered</dt><dd><CalendarDays size={14} />{displayDate(person.createdAt)}</dd></div>

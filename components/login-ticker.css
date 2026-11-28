@@ -1,13 +1,10 @@
-.login-ticker { height: 36px; display: flex; align-items: center; gap: 10px; margin: 20px -8px -13px; overflow: hidden; border: 1px solid #e4e9f2; border-radius: 7px; color: #29364b; background: #f5f7fb; }
-.login-ticker-label { flex: 0 0 auto; padding: 0 8px; color: #5270c4; font-size: 9px; font-weight: 750; letter-spacing: .06em; }
+.login-ticker { height: 36px; display: flex; align-items: center; gap: 10px; margin: 18px 0 -12px; overflow: hidden; border: 1px solid rgb(219 230 247 / 13%); border-radius: 8px; color: #d6deea; background: rgb(8 16 28 / 32%); }
+.login-ticker-label { flex: 0 0 auto; padding: 0 8px; color: #a9bdff; font-size: 9px; font-weight: 750; letter-spacing: .06em; }
 .login-ticker-window { min-width: 0; flex: 1; overflow: hidden; }
-.login-ticker-window:focus-visible { outline: 2px solid #6686e8; outline-offset: -2px; }
+.login-ticker-window:focus-visible { outline: 2px solid #91aaff; outline-offset: -2px; }
 .login-ticker-track { width: max-content; display: flex; animation: login-ticker-scroll 75s linear infinite; }
-.login-ticker-track span { flex: 0 0 auto; padding-right: 44px; color: #34425a; font-size: 10px; white-space: nowrap; }
-.login-ticker-track span::after { content: "·"; padding-left: 44px; color: #7890d9; }
+.login-ticker-track span { flex: 0 0 auto; padding-right: 44px; color: #ccd6e5; font-size: 10px; white-space: nowrap; }
+.login-ticker-track span::after { content: "·"; padding-left: 44px; color: #91aaff; }
 .login-ticker:hover .login-ticker-track, .login-ticker:focus-within .login-ticker-track { animation-play-state: paused; }
-:root[data-theme="dark"] .login-ticker { border-color: #34445c; background: #111d2d; }
-:root[data-theme="dark"] .login-ticker-track span { color: #d3dce9; }
-:root[data-theme="dark"] .login-ticker-label { color: #a9bcff; }
 @keyframes login-ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .login-ticker-track { animation: none; } .login-ticker-track span:nth-child(n + 2) { display: none; } }

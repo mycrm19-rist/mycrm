@@ -30,6 +30,12 @@ export function isCustomerStatus(status?: string, customerStatus?: string) {
     || ["won / customer", "won", "customer", "converted"].includes(status?.trim().toLowerCase() ?? "");
 }
 
+export function describePersonStatus(status?: string, customerStatus?: string) {
+  const stage = status?.trim() ? leadStageFromStatus(status) : "";
+  const kind = isCustomerStatus(status, customerStatus) ? "Customer" : "Lead";
+  return stage ? `${kind} · ${stage}` : kind;
+}
+
 export function normalizePhoneNumber(phone: string): { tel: string; whatsapp: string } | null {
   const trimmed = phone.trim();
   if (!trimmed) return null;

@@ -367,9 +367,6 @@ export async function listCrmRecordPage(
       .eq("workspace_id", workspaceId)
       .is("deleted_at", null);
     query = query.in("module", ["leads", "contacts"]);
-    if (module === "customers") {
-      query = query.or('fields->>customerStatus.ilike.Customer,fields->>status.in.("Won / Customer",Won,Customer,Converted)');
-    }
 
     if (search) {
       const pattern = `%${search.replace(/[\\%_]/g, "\\$&")}%`;

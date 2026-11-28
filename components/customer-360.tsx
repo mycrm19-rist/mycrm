@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ArrowDownToLine, CircleAlert, LoaderCircle, Plus, Search, UsersRound } from "lucide-react";
 import Image from "next/image";
 import type { LocalRecord } from "@/lib/crm/types";
-import { leadStatuses } from "@/lib/crm/contact-links";
+import { describePersonStatus, leadStatuses } from "@/lib/crm/contact-links";
 import { listCrmRecordPage, createCrmRecord, findExistingPersonByIdentity } from "@/lib/supabase/crm-repository";
 import { getCustomerAvatarUrls } from "@/lib/supabase/customer-assets";
 import type { PeopleSortOption } from "@/lib/crm/people-sorting";
@@ -172,7 +172,7 @@ export default function Customer360({ workspaceId, onOpenCustomer }: {
 
   return <section className="customer-360" aria-labelledby="customer-360-title">
     <header className="customer-360-heading">
-      <div><p className="customer-360-eyebrow">CUSTOMER RELATIONSHIPS</p><h2 id="customer-360-title">Customer 360</h2><p>One complete view of every customer in this workspace.</p></div>
+      <div><p className="customer-360-eyebrow">CUSTOMER RELATIONSHIPS</p><h2 id="customer-360-title">Customer 360</h2><p>One complete view of every Lead and Customer in this workspace.</p></div>
       <div className="customer-360-heading-actions">
         <button type="button" className="secondary-action" onClick={() => void exportCustomers()} disabled={loading || total === 0}><ArrowDownToLine size={15} />Export</button>
         <button type="button" className="primary-action" onClick={() => { setError(""); setExistingPerson(null); setAddOpen(true); }} disabled={!workspaceId}><Plus size={16} />Add Customer</button>
@@ -182,17 +182,17 @@ export default function Customer360({ workspaceId, onOpenCustomer }: {
     {notice && <div className="module-alert success-alert" role="status">{notice}</div>}
     {!workspaceId ? <div className="customer-360-empty"><div className="empty-icon"><UsersRound size={21} /></div><strong>Choose a workspace</strong><span>Customer records are isolated by workspace.</span></div> : <>
       <div className="customer-360-toolbar">
-        <label className="record-search"><Search size={16} /><input value={search} onChange={event => { setSearch(event.target.value); setPage(1); }} placeholder="Search name, phone, email, or company…" aria-label="Search customers" /></label>
+        <label className="record-search"><Search size={16} /><input value={search} onChange={event => { setSearch(event.target.value); setPage(1); }} placeholder="Search name, phone, email, or company…" aria-label="Search people" /></label>
         <label className="form-field"><span className="sr-only">Category</span><select value={category} onChange={event => { setCategory(event.target.value); setPage(1); }} aria-label="Filter customers by category"><option value="">All categories</option>{["Individual", "Business", "VIP", "Other"].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
-        <label className="form-field"><span className="sr-only">Status</span><select value={status} onChange={event => { setStatus(event.target.value); setPage(1); }} aria-label="Filter customers by status"><option value="">All statuses</option>{leadStatuses.map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+        <label className="form-field"><span className="sr-only">Status</span><select value={status} onChange={event => { setStatus(event.target.value); setPage(1); }} aria-label="Filter people by status"><option value="">All statuses</option>{leadStatuses.map(value => <option key={value} value={value}>{value}</option>)}</select></label>
         <label className="form-field"><span className="sr-only">Sort customers</span><select value={sortBy} onChange={event => { setSortBy(event.target.value as PeopleSortOption); setPage(1); }} aria-label="Sort customers by name"><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option></select></label>
       </div>
       <div className="customer-360-list-card">
-        <div className="customer-360-list-heading"><div><h3>Customers</h3><p>{loading ? "Loading…" : `${total} ${total === 1 ? "customer" : "customers"}`}</p></div></div>
-        {loading ? <div className="customer-360-empty" role="status"><LoaderCircle size={20} className="lead-search-spinner" />Loading customers…</div>
-          : customers.length === 0 ? <div className="customer-360-empty"><div className="empty-icon"><UsersRound size={21} /></div><strong>{search || category || status ? "No matching customers" : "No customers yet"}</strong><span>{search || category || status ? "Try changing the search or filters." : "Customers will appear here when an existing person reaches Won / Customer or Customer status."}</span></div>
+        <div className="customer-360-list-heading"><div><h3>People</h3><p>{loading ? "Loading…" : `${total} ${total === 1 ? "person" : "people"}`}</p></div></div>
+        {loading ? <div className="customer-360-empty" role="status"><LoaderCircle size={20} className="lead-search-spinner" />Loading people…</div>
+          : customers.length === 0 ? <div className="customer-360-empty"><div className="empty-icon"><UsersRound size={21} /></div><strong>{search || category || status ? "No matching people" : "No people yet"}</strong><span>{search || category || status ? "Try changing the search or filters." : "Leads and Customers in this workspace will appear here."}</span></div>
             : <div className="customer-360-table-wrap"><table className="customer-360-table">
-              <thead><tr><th>Customer</th><th>Phone</th><th>Email</th><th>Company</th><th>Category</th><th>Status</th></tr></thead>
+              <thead><tr><th>Person</th><th>Phone</th><th>Email</th><th>Company</th><th>Category</th><th>Lead / Customer status</th></tr></thead>
               <tbody>{customers.map(customer => {
                 const avatarPath = customer.fields.avatarPath;
                 const photoUrl = avatarPath ? photoUrls.get(avatarPath) : undefined;
@@ -205,7 +205,7 @@ export default function Customer360({ workspaceId, onOpenCustomer }: {
                   <td>{customer.fields.email || "—"}</td>
                   <td>{customer.fields.company || customer.fields.companyName || customer.fields.business || customer.fields.businessName || "—"}</td>
                   <td>{customer.fields.classification || "—"}</td>
-                  <td><span className="customer-360-status">{customer.fields.customerStatus || customer.fields.status || "Customer"}</span></td>
+                  <td><span className="customer-360-status">{describePersonStatus(customer.fields.status, customer.fields.customerStatus)}</span></td>
                 </tr>;
               })}</tbody>
             </table></div>}
